@@ -1,0 +1,147 @@
+{
+  "contract": {
+    "massUnit": "synthetic",
+    "tank": "T",
+    "capacity": 20,
+    "initialStock": 8,
+    "orders": [
+      {
+        "id": "A",
+        "delivery": "partialAllowed",
+        "stockMin": 6,
+        "settlement": "provisionalUntilRecheck"
+      },
+      {
+        "id": "B",
+        "delivery": "fullOnly",
+        "stockMin": 7,
+        "deadline": 27
+      }
+    ]
+  },
+  "before": [
+    {
+      "kind": "vehicle-received",
+      "truck": "A-truck",
+      "tank": "T",
+      "at": 19
+    },
+    {
+      "kind": "accepted-delivery",
+      "order": "B",
+      "tank": "T",
+      "at": 20
+    },
+    {
+      "kind": "pump-stopped",
+      "truck": "A-truck",
+      "tank": "T",
+      "at": 22
+    },
+    {
+      "kind": "matched-meter",
+      "truck": "A-truck",
+      "tank": "T",
+      "at": 23,
+      "verifiedInTank": 6,
+      "unverifiedInLine": [
+        1,
+        3
+      ]
+    },
+    {
+      "kind": "supply-request",
+      "order": "A",
+      "at": 23
+    },
+    {
+      "kind": "supply-request",
+      "order": "B",
+      "at": 23
+    },
+    {
+      "kind": "remote-tank-confirmed",
+      "tank": "U",
+      "stock": 6,
+      "at": 23,
+      "fits": [
+        "A"
+      ],
+      "nextWindow": 27
+    }
+  ],
+  "branches": [
+    [
+      {
+        "kind": "provisional-settlement-accepted",
+        "source": "A-truck",
+        "amount": 6,
+        "at": 24
+      },
+      {
+        "kind": "dispatch-confirmed",
+        "order": "A",
+        "tank": "T",
+        "amount": 6,
+        "at": 25
+      },
+      {
+        "kind": "dispatch-confirmed",
+        "order": "B",
+        "tank": "T",
+        "amount": 7,
+        "at": 26
+      },
+      {
+        "kind": "meter-correction",
+        "tank": "T",
+        "releasedResidual": 1,
+        "at": 28
+      },
+      {
+        "kind": "stock-request",
+        "order": "C",
+        "at": 29
+      }
+    ],
+    [
+      {
+        "kind": "replacement-accepted",
+        "order": "A",
+        "tank": "U",
+        "at": 24
+      },
+      {
+        "kind": "dispatch-confirmed",
+        "order": "B",
+        "tank": "T",
+        "amount": 7,
+        "at": 26
+      },
+      {
+        "kind": "dispatch-confirmed",
+        "order": "A",
+        "tank": "U",
+        "amount": 6,
+        "at": 27
+      },
+      {
+        "kind": "meter-correction",
+        "tank": "T",
+        "releasedResidual": 1,
+        "at": 28
+      },
+      {
+        "kind": "settlement-finalized",
+        "source": "A-truck",
+        "amount": 7,
+        "at": 28
+      },
+      {
+        "kind": "stock-request",
+        "order": "C",
+        "at": 29
+      }
+    ]
+  ]
+}
